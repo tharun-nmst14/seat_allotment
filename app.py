@@ -21,7 +21,6 @@ data = load_data()
 # ------------------------------
 st.set_page_config(page_title="Student Result Checker", page_icon="📊", layout="centered")
 
-
 st.title("📊 Student Result Portal")
 st.markdown(
     """
@@ -45,21 +44,20 @@ if st.button("Check Result", type="primary"):
         if not result.empty:
             st.success("✅ Result Found!")
             
+            # 🎉 Balloons animation
+            st.balloons()
+
+            # Decorative Greeting
+            st.markdown(
+                "<h2 style='text-align:center; color:green;'>🎉 Congratulations! 🎉</h2>", 
+                unsafe_allow_html=True
+            )
+
             # Display results in a nice table
             st.subheader("📌 Your Result Details")
             st.dataframe(result, use_container_width=True)
 
-            # Show some interactive highlights (if columns exist)
-            if "Marks" in result.columns:
-                marks = int(result["Marks"].iloc[0])
-                st.progress(marks/100)  # progress bar assuming marks out of 100
-
-                if marks >= 75:
-                    st.success("🎉 Excellent Performance!")
-                elif marks >= 50:
-                    st.info("🙂 Good. Keep improving!")
-                else:
-                    st.warning("⚠️ Needs Improvement.")
+             
             
             # Option to download result
             csv = result.to_csv(index=False).encode("utf-8")
